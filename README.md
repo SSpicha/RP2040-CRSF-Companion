@@ -108,6 +108,17 @@ docs/images/           screenshot and social preview
 - **GitHub Releases**: pushing a tag `v*` runs `.github/workflows/release.yml`, which tests, builds, uploads `companion-app.html` and `SHA256SUMS.txt`, and publishes a release.
 - **Other hosts**: the app is a single static HTML file with no backend. Upload `dist/index.html` (or the release asset `companion-app.html`) to any HTTPS static host; nothing is sent to the host.
 
+## Hardware & enclosure
+
+The companion configures the RP2040 CRSF gamepad firmware: [C++ upstream](https://github.com/SSpicha/RP2040-CRSF-to-USB-Gamepad) or [Rust fork](https://github.com/SSpicha/RP2040-CRSF-Gamepad-RS). A 3D-printable enclosure for the device (design by Spicha) is available on:
+
+- [Printables — RP2040 CRSF to USB Gamepad](https://www.printables.com/model/1657670-rp2040-crsf-to-usb-gamepad)
+- [Thingiverse — RP2040 CRSF to USB Gamepad](https://www.thingiverse.com/thing:7326230)
+
+<img src="docs/images/enclosure-photo.jpg" alt="3D-printed enclosure (shown open) with an RP2040 board and an ELRS receiver" width="720">
+
+*3D-printed case (shown open) with an RP2040 board and an ELRS receiver wired inside.*
+
 ## Origin & license
 
 Originally based on the `companion-web` app from

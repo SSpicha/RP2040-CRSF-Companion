@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Protocol and serial service tests
+        run: npm test
+      - name: Build single-file companion app
+        run: npm run build
+      - name: Stage release assets
+        run: |
+          mkdir -p release-assets
+          cp dist/index.html release-assets/companion-app.html
+          cd release-assets
+          sha256sum companion-app.html > SHA256SUMS.txt
+      - name: Publish GitHub release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* --title "RP2040 CRSF Companion $TAG" --generate-notes --latest
+          fi

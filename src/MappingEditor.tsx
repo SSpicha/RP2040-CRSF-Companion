@@ -247,10 +247,10 @@ export const MappingEditor: React.FC<MappingEditorProps> = ({
       )}
 
       {canSend && !isFork && (
-        <p className="hint warn">
-          Connected firmware reports protocol {protoLabel ?? "?"}. Upstream C++ truncates CLI lines at 256
-          bytes, so the bulk mapping payload is rejected with <code>bad_map_json</code>; use fork firmware
-          0.2.0-fork or newer for <code>app set map</code>.
+        <p className="hint">
+          Connected firmware reports protocol {protoLabel ?? "?"}. Bulk mapping with <code>app set map</code>
+          needs upstream firmware v4.2.0 or newer; older builds truncate CLI lines at 256 bytes and reply{" "}
+          <code>bad_map_json</code> (use the per-axis/button controls there).
         </p>
       )}
 

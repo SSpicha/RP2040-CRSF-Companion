@@ -737,7 +737,7 @@ export function App() {
         <div className="brand">
           <h1>RP2040 CRSF Companion</h1>
           <p className="subtitle">
-            Web Serial configurator for RP2040-CRSF-Gamepad-RS (fork) and upstream RP2040 CRSF gamepad firmware
+            Web Serial configurator for RP2040 CRSF gamepad firmware (upstream C++ and Rust fork)
           </p>
         </div>
         <div className="pills">
